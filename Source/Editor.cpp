@@ -100,15 +100,16 @@ public:
 class Panel final : public Component, private Timer {
     Ghost& p;
     Image background = art("panelclean_png"), mist = art("mist_png");
-    std::array<Dial, 8> knob;
-    std::array<std::unique_ptr<Ghost::AP::SliderAttachment>, 8> link;
+    std::array<Dial, 12> knob;
+    std::array<std::unique_ptr<Ghost::AP::SliderAttachment>, 12> link;
     Key freeze, bypass, previous, next, preset, save;
     std::unique_ptr<Ghost::AP::ButtonAttachment> freezeLink, bypassLink;
-    static constexpr std::array<int, 8> xs = {291, 703, 945, 1180, 1414, 703, 945, 1414};
-    static constexpr std::array<int, 8> ys = {490, 549, 549, 549, 549, 789, 789, 789};
-    static constexpr std::array<const char*, 8> names = {
+    static constexpr std::array<int, 12> xs = {291, 703, 945, 1180, 1414, 703, 945, 1414, 704, 945, 1180, 1414};
+    static constexpr std::array<int, 12> ys = {490, 549, 549, 549, 549, 789, 789, 789, 1028, 1028, 1028, 1028};
+    static constexpr std::array<const char*, 12> names = {
         "Ghost Density", "Trail Length", "Spectral Spread", "Blur",
-        "Tone", "Pitch Drift", "Motion", "Mix"
+        "Tone", "Pitch Drift", "Motion", "Mix",
+        "Attack", "Shimmer", "Width", "Grain"
     };
     std::array<std::array<float, 96>, 4> trails{};
     int frames = 0;
@@ -166,21 +167,30 @@ class Panel final : public Component, private Timer {
 
     void showPresetMenu() {
         const int numPresets = static_cast<int>(factory.size());
+        const int current = jlimit(0, numPresets - 1, p.getCurrentProgram());
         PopupMenu menu;
-        for (int i = 0; i < numPresets; ++i)
-            menu.addItem(i + 1, factory[static_cast<size_t>(i)].name, true, i == p.getCurrentProgram());
+        int id = 1;
+        for (const auto& cat : categories) {
+            PopupMenu sub;
+            for (int j = 0; j < cat.count; ++j) {
+                const int idx = cat.first + j;
+                sub.addItem(id++, factory[static_cast<size_t>(idx)].name, true, idx == current);
+            }
+            menu.addSubMenu(cat.name, sub, true, nullptr,
+                            current >= cat.first && current < cat.first + cat.count);
+        }
         menu.addSeparator();
-        menu.addItem(7, "Recall saved settings", Panel::userFile().existsAsFile());
+        menu.addItem(1000, "Recall saved settings", Panel::userFile().existsAsFile());
         Component::SafePointer<Panel> safe(this);
         menu.showMenuAsync(
             PopupMenu::Options().withTargetComponent(&preset),
-            [safe, numPresets](int id) {
+            [safe, numPresets](int chosen) {
                 if (safe == nullptr)
                     return;
-                if (id >= 1 && id <= numPresets) {
-                    safe->p.setCurrentProgram(id - 1);
+                if (chosen >= 1 && chosen <= numPresets) {
+                    safe->p.setCurrentProgram(chosen - 1);
                     safe->repaint();
-                } else if (id == 7) {
+                } else if (chosen == 1000) {
                     MemoryBlock b;
                     if (Panel::userFile().loadFileAsData(b)) {
                         safe->p.setStateInformation(b.getData(), static_cast<int>(b.getSize()));
@@ -192,8 +202,8 @@ class Panel final : public Component, private Timer {
 
 public:
     explicit Panel(Ghost& g) : p(g) {
-        setSize(1536, 960);
-        for (size_t i = 0; i < 8; ++i) {
+        setSize(1536, 1200);
+        for (size_t i = 0; i < 12; ++i) {
             auto& k = knob[i];
             k.setName(names[i]);
             k.setTitle(names[i]);
@@ -252,7 +262,7 @@ public:
     }
 
     void paint(Graphics& g) override {
-        put(g, background, {0.f, 0.f, 1536.f, 960.f});
+        put(g, background, {0.f, 0.f, 1536.f, 1200.f});
         put(g, mist, {16.f, 635.f, 548.f, 247.f});
 
         // Replace the two missing-glyph tofu boxes in panelclean.png with crisp legend strokes
@@ -264,7 +274,7 @@ public:
         g.setColour(Colour(0xff77797a));
         g.fillRect(R{1333.f, 162.f, 17.f, 1.5f});
 
-        for (size_t i = 0; i < 8; ++i) {
+        for (size_t i = 0; i < 12; ++i) {
             float x = float(xs[i]), y = float(ys[i]);
             label(g,
                   String(names[i]).toUpperCase(),
@@ -312,13 +322,13 @@ public:
     explicit Editor(Ghost& p) : AudioProcessorEditor(p), panel(p) {
         addAndMakeVisible(panel);
         setResizable(true, true);
-        setResizeLimits(640, 400, 2304, 1440);
-        getConstrainer()->setFixedAspectRatio(1.6);
-        setSize(960, 600);
+        setResizeLimits(640, 500, 2304, 1800);
+        getConstrainer()->setFixedAspectRatio(1536.0 / 1200.0);
+        setSize(1280, 1000);
     }
 
     void resized() override {
-        panel.setTransform(AffineTransform::scale(getWidth() / 1536.f, getHeight() / 960.f));
+        panel.setTransform(AffineTransform::scale(getWidth() / 1536.f, getHeight() / 1200.f));
     }
 };
 } // namespace

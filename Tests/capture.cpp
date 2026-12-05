@@ -37,7 +37,7 @@ int main(int argc, char** argv) {
         }
         std::unique_ptr<juce::AudioProcessorEditor> editor(processor.createEditor());
         for (int w : {640, 960, 1536}) {
-            editor->setSize(w, w * 5 / 8);
+            editor->setSize(w, w * 25 / 32);
             float scale = w == 1536 ? 1.5f : 1.f;
             auto image = editor->createComponentSnapshot(editor->getLocalBounds(), true, scale);
             if (!image.isValid() || image.getWidth() != int(w * scale))

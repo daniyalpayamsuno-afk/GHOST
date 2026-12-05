@@ -2,11 +2,12 @@
 
 Ghost::AP::ParameterLayout Ghost::parameters() {
     AP::ParameterLayout layout;
-    constexpr std::array<const char*, 8> labels = {
+    constexpr std::array<const char*, 12> labels = {
         "Ghost Density", "Trail Length", "Spectral Spread", "Blur",
-        "Tone", "Pitch Drift", "Motion", "Mix"
+        "Tone", "Pitch Drift", "Motion", "Mix",
+        "Attack", "Shimmer", "Width", "Grain"
     };
-    for (size_t i = 0; i < 8; ++i) {
+    for (size_t i = 0; i < 12; ++i) {
         juce::NormalisableRange<float> range(i == 1 ? .2f : i == 4 ? -100.f : 0.f, i == 1 ? 20.f : 100.f, .1f);
         if (i == 1)
             range.setSkewForCentre(2.f);
@@ -14,9 +15,9 @@ Ghost::AP::ParameterLayout Ghost::parameters() {
         layout.add(std::make_unique<juce::AudioParameterFloat>(
             juce::ParameterID{ids[i], 1}, labels[i], range, factory[0].values[i], attrs));
     }
-    for (size_t i = 8; i < 10; ++i) {
+    for (size_t i = 12; i < 14; ++i) {
         layout.add(std::make_unique<juce::AudioParameterBool>(
-            juce::ParameterID{ids[i], 1}, i == 8 ? "Freeze" : "Bypass", false));
+            juce::ParameterID{ids[i], 1}, i == 12 ? "Freeze" : "Bypass", false));
     }
     return layout;
 }
@@ -66,15 +67,16 @@ bool Ghost::isBusesLayoutSupported(const BusesLayout& l) const {
 }
 
 double Ghost::getTailLengthSeconds() const {
-    if (raw[9]->load(std::memory_order_relaxed) > .5f)
+    if (raw[13]->load(std::memory_order_relaxed) > .5f)
         return 0.0;
+    const bool frozen = raw[12]->load(std::memory_order_relaxed) > .5f;
 #if JucePlugin_Build_VST3
-    if (raw[8]->load(std::memory_order_relaxed) > .5f)
+    if (frozen)
         return std::numeric_limits<double>::infinity();
 #endif
-    return raw[8]->load(std::memory_order_relaxed) > .5f
-               ? 20.0
-               : static_cast<double>(raw[1]->load(std::memory_order_relaxed)) + 0.1;
+    if (frozen)
+        return 20.0;
+    return static_cast<double>(raw[1]->load(std::memory_order_relaxed)) + 0.1;
 }
 
 void Ghost::run(juce::AudioBuffer<float>& b, bool forced) {
@@ -93,9 +95,13 @@ void Ghost::run(juce::AudioBuffer<float>& b, bool forced) {
         raw[5]->load(std::memory_order_relaxed),
         raw[6]->load(std::memory_order_relaxed) * .01f,
         raw[7]->load(std::memory_order_relaxed) * .01f,
-        raw[8]->load(std::memory_order_relaxed) > .5f
+        raw[8]->load(std::memory_order_relaxed) * .01f,
+        raw[9]->load(std::memory_order_relaxed) * .01f,
+        raw[10]->load(std::memory_order_relaxed) * .01f,
+        raw[11]->load(std::memory_order_relaxed) * .01f,
+        raw[12]->load(std::memory_order_relaxed) > .5f
     };
-    const bool bypass = forced || raw[9]->load(std::memory_order_relaxed) > .5f;
+    const bool bypass = forced || raw[13]->load(std::memory_order_relaxed) > .5f;
     const int activeChannels = std::min(totalChannels, static_cast<int>(engines.size()));
 
     for (int ch = 0; ch < activeChannels; ++ch) {
@@ -129,9 +135,9 @@ void Ghost::setCurrentProgram(int i) {
         return;
     program.store(i, std::memory_order_relaxed);
     const auto& preset = factory[static_cast<size_t>(i)];
-    for (size_t k = 0; k < 9; ++k) {
+    for (size_t k = 0; k < 12; ++k) {
         if (auto* p = state.getParameter(ids[k])) {
-            const float norm = (k == 8) ? 0.f : p->convertTo0to1(preset.values[k]);
+            const float norm = p->convertTo0to1(preset.values[k]);
             p->setValueNotifyingHost(norm);
         }
     }
