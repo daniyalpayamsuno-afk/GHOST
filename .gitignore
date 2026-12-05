@@ -1,0 +1,8 @@
+build/
+native-captures/
+*.vst3/
+*.component/
+engine_tests
+engine_tests.exe
+editor_capture
+editor_capture.exe
