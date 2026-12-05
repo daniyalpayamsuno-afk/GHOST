@@ -1,0 +1,34 @@
+{
+  "colours": {
+    "panel": "#18191a",
+    "source": "#dfe0e2",
+    "memory": "#66686a",
+    "text": "#d9dcde"
+  },
+  "spacing": [
+    4,
+    8,
+    16,
+    24
+  ],
+  "radii": [
+    9,
+    20
+  ],
+  "strokes": [
+    1,
+    2
+  ],
+  "shadow": "soft black offset 0,3",
+  "glow": "subtle white on active freeze",
+  "font": "Segoe UI",
+  "displayHz": 30,
+  "sourceTrace": "current log-frequency magnitude",
+  "residualTrace": "captured magnitude; fade opacity exponentially with fragment age",
+  "focus": "2 px light outline",
+  "hover": "brighten cap rim",
+  "pressed": "darken cap",
+  "disabledOpacity": 0.45,
+  "automation": "redraw value arc from host parameter",
+  "freeze": "hold residual traces while source trace continues"
+}

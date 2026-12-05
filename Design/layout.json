@@ -1,0 +1,642 @@
+{
+  "coordinateSpace": [
+    1536,
+    960
+  ],
+  "exportScale": 1.5,
+  "logicalCanvas": [
+    768,
+    480
+  ],
+  "components": [
+    {
+      "id": "previous",
+      "role": "button",
+      "parameterId": null,
+      "rect": [
+        748,
+        32,
+        59,
+        45
+      ],
+      "hitArea": [
+        748,
+        32,
+        59,
+        45
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": null,
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "previous.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": false
+    },
+    {
+      "id": "preset",
+      "role": "selector",
+      "parameterId": null,
+      "rect": [
+        824,
+        32,
+        306,
+        45
+      ],
+      "hitArea": [
+        824,
+        32,
+        306,
+        45
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": null,
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "preset.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": false
+    },
+    {
+      "id": "next",
+      "role": "button",
+      "parameterId": null,
+      "rect": [
+        1145,
+        32,
+        59,
+        45
+      ],
+      "hitArea": [
+        1145,
+        32,
+        59,
+        45
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": null,
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "next.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": false
+    },
+    {
+      "id": "save",
+      "role": "button",
+      "parameterId": null,
+      "rect": [
+        1222,
+        32,
+        115,
+        45
+      ],
+      "hitArea": [
+        1222,
+        32,
+        115,
+        45
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": null,
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "save.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": false
+    },
+    {
+      "id": "bypass",
+      "role": "button",
+      "parameterId": "bypass",
+      "rect": [
+        1358,
+        32,
+        147,
+        45
+      ],
+      "hitArea": [
+        1358,
+        32,
+        147,
+        45
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": null,
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "bypass-off.png",
+      "scalingMode": "proportional",
+      "stateAssets": {
+        "off": "bypass-off.png",
+        "on": "bypass-on.png"
+      },
+      "interactive": true,
+      "animated": false
+    },
+    {
+      "id": "ghost_density",
+      "role": "rotary",
+      "parameterId": "ghost_density",
+      "rect": [
+        95.0,
+        294.0,
+        392,
+        392
+      ],
+      "hitArea": [
+        95.0,
+        294.0,
+        392,
+        392
+      ],
+      "zIndex": 3,
+      "pivot": [
+        291,
+        490
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        51,
+        198,
+        480,
+        36
+      ],
+      "valueRect": [
+        201,
+        718,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "primary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0,
+      "maximum": 100,
+      "default": 40,
+      "unit": "%",
+      "curve": "linear"
+    },
+    {
+      "id": "trail_length",
+      "role": "rotary",
+      "parameterId": "trail_length",
+      "rect": [
+        651.5,
+        497.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        651.5,
+        497.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        703,
+        549
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        596,
+        445,
+        214,
+        36
+      ],
+      "valueRect": [
+        613,
+        610,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0.2,
+      "maximum": 20,
+      "default": 4,
+      "unit": " s",
+      "curve": "log"
+    },
+    {
+      "id": "spectral_spread",
+      "role": "rotary",
+      "parameterId": "spectral_spread",
+      "rect": [
+        893.5,
+        497.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        893.5,
+        497.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        945,
+        549
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        838,
+        445,
+        214,
+        36
+      ],
+      "valueRect": [
+        855,
+        610,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0,
+      "maximum": 100,
+      "default": 35,
+      "unit": "%",
+      "curve": "linear"
+    },
+    {
+      "id": "blur",
+      "role": "rotary",
+      "parameterId": "blur",
+      "rect": [
+        1128.5,
+        497.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        1128.5,
+        497.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        1180,
+        549
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        1073,
+        445,
+        214,
+        36
+      ],
+      "valueRect": [
+        1090,
+        610,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0,
+      "maximum": 100,
+      "default": 55,
+      "unit": "%",
+      "curve": "linear"
+    },
+    {
+      "id": "tone",
+      "role": "rotary",
+      "parameterId": "tone",
+      "rect": [
+        1362.5,
+        497.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        1362.5,
+        497.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        1414,
+        549
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        1307,
+        445,
+        214,
+        36
+      ],
+      "valueRect": [
+        1324,
+        610,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": -100,
+      "maximum": 100,
+      "default": -25,
+      "unit": "%",
+      "curve": "linear"
+    },
+    {
+      "id": "pitch_drift",
+      "role": "rotary",
+      "parameterId": "pitch_drift",
+      "rect": [
+        651.5,
+        737.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        651.5,
+        737.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        703,
+        789
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        596,
+        685,
+        214,
+        36
+      ],
+      "valueRect": [
+        613,
+        850,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0,
+      "maximum": 100,
+      "default": 12,
+      "unit": " cents",
+      "curve": "linear"
+    },
+    {
+      "id": "motion",
+      "role": "rotary",
+      "parameterId": "motion",
+      "rect": [
+        893.5,
+        737.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        893.5,
+        737.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        945,
+        789
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        838,
+        685,
+        214,
+        36
+      ],
+      "valueRect": [
+        855,
+        850,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0,
+      "maximum": 100,
+      "default": 25,
+      "unit": "%",
+      "curve": "linear"
+    },
+    {
+      "id": "mix",
+      "role": "rotary",
+      "parameterId": "mix",
+      "rect": [
+        1362.5,
+        737.5,
+        103,
+        103
+      ],
+      "hitArea": [
+        1362.5,
+        737.5,
+        103,
+        103
+      ],
+      "zIndex": 3,
+      "pivot": [
+        1414,
+        789
+      ],
+      "angleRange": [
+        -140,
+        140
+      ],
+      "sliderTravel": null,
+      "labelRect": [
+        1307,
+        685,
+        214,
+        36
+      ],
+      "valueRect": [
+        1324,
+        850,
+        180,
+        42
+      ],
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "secondary-cap.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": true,
+      "animated": true,
+      "minimum": 0,
+      "maximum": 100,
+      "default": 30,
+      "unit": "%",
+      "curve": "linear"
+    },
+    {
+      "id": "freeze",
+      "role": "switch",
+      "parameterId": "freeze",
+      "rect": [
+        1115,
+        765,
+        129,
+        46
+      ],
+      "hitArea": [
+        1115,
+        765,
+        129,
+        46
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": [
+        1095,
+        687,
+        170,
+        34
+      ],
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "freeze-off.png",
+      "scalingMode": "proportional",
+      "stateAssets": {
+        "off": "freeze-off.png",
+        "on": "freeze-on.png"
+      },
+      "interactive": true,
+      "animated": false
+    },
+    {
+      "id": "spectral_memory",
+      "role": "display",
+      "parameterId": null,
+      "rect": [
+        593,
+        136,
+        927,
+        274
+      ],
+      "hitArea": [
+        593,
+        136,
+        927,
+        274
+      ],
+      "zIndex": 3,
+      "pivot": null,
+      "angleRange": null,
+      "sliderTravel": null,
+      "labelRect": null,
+      "valueRect": null,
+      "fontRole": "control",
+      "colourRole": "text",
+      "asset": "display-mask.png",
+      "scalingMode": "proportional",
+      "stateAssets": {},
+      "interactive": false,
+      "animated": true
+    }
+  ]
+}

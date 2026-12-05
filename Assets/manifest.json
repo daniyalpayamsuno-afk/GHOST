@@ -1,0 +1,138 @@
+[
+  {
+    "file": "bypassoff.png",
+    "size": [
+      220,
+      69
+    ],
+    "sha256": "cae28a6e627df76be13b449887abbc8edfcba20c29ea72b472314f76e4e8070f"
+  },
+  {
+    "file": "bypasson.png",
+    "size": [
+      220,
+      69
+    ],
+    "sha256": "dd76ba14a7d0a56f91999df206ea0ef47af9dc16c2fd21242f1376b0f373033f"
+  },
+  {
+    "file": "displaymask.png",
+    "size": [
+      1390,
+      411
+    ],
+    "sha256": "40759f5f660f3477470a4701e704884023fcbd797c3d167511001e07b1c05d40"
+  },
+  {
+    "file": "freezeoff.png",
+    "size": [
+      194,
+      69
+    ],
+    "sha256": "0799e020403f2dcd195ca1eb5057f3d367e61a09b574a8a0685a8a51d8727c8f"
+  },
+  {
+    "file": "freezeon.png",
+    "size": [
+      194,
+      69
+    ],
+    "sha256": "6ae0d9de8a0c371244a419518560c70ef3dcb33895060f9478d771f07bea1dfa"
+  },
+  {
+    "file": "mist.png",
+    "size": [
+      800,
+      352
+    ],
+    "sha256": "2f30cd592938b977adccf0b99d72d5db5492b20106deab5365b826521e7e7155"
+  },
+  {
+    "file": "next.png",
+    "size": [
+      88,
+      68
+    ],
+    "sha256": "969fdd23e9bd871c8ef8f6873c02aca7b1f41d6669699224375d27870722dda1"
+  },
+  {
+    "file": "panelclean.png",
+    "size": [
+      2304,
+      1440
+    ],
+    "sha256": "98f3d514242c6dd6cf3f9a633436f103187435b8b5dc081fcaf2ff529483cdfe"
+  },
+  {
+    "file": "preset.png",
+    "size": [
+      459,
+      68
+    ],
+    "sha256": "5607df7e6df391871d9a794cf01b992005008194b2feac85a17f09b3a0d090c4"
+  },
+  {
+    "file": "previous.png",
+    "size": [
+      88,
+      68
+    ],
+    "sha256": "2ccf844b6626b25e95ce0fbf760f3e0b4b2b3f293608841b8d7d2d69bfeef854"
+  },
+  {
+    "file": "primarycap.png",
+    "size": [
+      588,
+      588
+    ],
+    "sha256": "e365427190a3d118683f9f1fc3a2e10f6d784877f7c6f60e3cd3ffefe2f224b8"
+  },
+  {
+    "file": "primarypointer.png",
+    "size": [
+      588,
+      588
+    ],
+    "sha256": "c1df8c4be7ad438779fb1944d81a8a2a00532c7e52c53a0ea877a0265758e4bd"
+  },
+  {
+    "file": "primarysocket.png",
+    "size": [
+      588,
+      588
+    ],
+    "sha256": "95c0b3648972456a95b094cff2cdd8019308a14d0d6d78b672be8346dba37a29"
+  },
+  {
+    "file": "save.png",
+    "size": [
+      172,
+      68
+    ],
+    "sha256": "d5ab3c41666522a6a6f49824c5eec34ac4c7b03e69afc54d106884bef25ed58c"
+  },
+  {
+    "file": "secondarycap.png",
+    "size": [
+      154,
+      154
+    ],
+    "sha256": "23951f6769315eb93b7f878d08f4a2bb3075a384e1fe8eefa4709a90eb6346fb"
+  },
+  {
+    "file": "secondarypointer.png",
+    "size": [
+      154,
+      154
+    ],
+    "sha256": "9d7f806690b0e78fe08718f9cbde385ee7bb40a92a0cf921e3196667b2862344"
+  },
+  {
+    "file": "secondarysocket.png",
+    "size": [
+      154,
+      154
+    ],
+    "sha256": "14a66cd2535e1e86a52388f3b8f0e62cf991261cae745a294ef48748e3adced8"
+  }
+]
