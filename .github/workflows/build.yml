@@ -45,16 +45,31 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
-          $bundle = Get-Item "build/Ghost_artefacts/Release/VST3/GHOST.vst3"
-          $binary = Get-ChildItem "$($bundle.FullName)/Contents/x86_64-win" -Filter *.vst3 | Select-Object -First 1
-          if (!$binary) { throw "Missing VST3 executable" }
-          $pe = [IO.File]::ReadAllBytes($binary.FullName)
-          $offset = [BitConverter]::ToInt32($pe, 60)
-          if ([BitConverter]::ToUInt16($pe, $offset + 4) -ne 0x8664) { throw "Expected x64 PE machine (0x8664)" }
-          Compress-Archive -LiteralPath $bundle.FullName -DestinationPath Ghost-Absence-Windows-x64-VST3.zip -Force
-          $zip = Get-Item Ghost-Absence-Windows-x64-VST3.zip
-          $hash = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
-          Write-Output "::notice title=Windows x64 VST3 Built::Ghost-Absence-Windows-x64-VST3.zip ($($zip.Length) bytes, sha256=$hash)"
+          try {
+            $bundle = Get-ChildItem -Path build -Recurse -Directory -Filter "GHOST.vst3" | Select-Object -First 1
+            if (!$bundle) { throw "Missing GHOST.vst3 bundle directory under build/" }
+            $binary = Get-ChildItem "$($bundle.FullName)/Contents/x86_64-win" -File -Filter *.vst3 -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (!$binary) {
+              $nested = Get-ChildItem "$($bundle.FullName)/Contents/x86_64-win" -Recurse -File -Filter *.vst3 | Select-Object -First 1
+              if ($nested) {
+                Move-Item -Force $nested.FullName "$($bundle.FullName)/Contents/x86_64-win/GHOST.vst3"
+                Get-ChildItem "$($bundle.FullName)/Contents/x86_64-win" -Directory | Remove-Item -Recurse -Force
+                $binary = Get-Item "$($bundle.FullName)/Contents/x86_64-win/GHOST.vst3"
+              } else {
+                throw "Missing VST3 executable inside $($bundle.FullName)/Contents/x86_64-win"
+              }
+            }
+            $pe = [IO.File]::ReadAllBytes($binary.FullName)
+            $offset = [BitConverter]::ToInt32($pe, 60)
+            if ([BitConverter]::ToUInt16($pe, $offset + 4) -ne 0x8664) { throw "Expected x64 PE machine (0x8664)" }
+            Compress-Archive -LiteralPath $bundle.FullName -DestinationPath Ghost-Absence-Windows-x64-VST3.zip -Force
+            $zip = Get-Item Ghost-Absence-Windows-x64-VST3.zip
+            $hash = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+            Write-Output "::notice title=Windows x64 VST3 Built::Ghost-Absence-Windows-x64-VST3.zip ($($zip.Length) bytes, sha256=$hash)"
+          } catch {
+            Write-Output "::error title=VST3 Package::$($_.Exception.Message)"
+            throw
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: Ghost-Absence-Windows-x64-VST3
@@ -94,28 +109,40 @@ jobs:
           if-no-files-found: error
       - name: Verify architectures, sign locally, validate and package AU
         run: |
-          set -euo pipefail
-          component="build/Ghost_artefacts/Release/AU/GHOST.component"
-          lipo -verify_arch arm64 x86_64 "$component/Contents/MacOS/GHOST"
-          codesign --force --deep --sign - "$component"
-          codesign --verify --deep --strict "$component"
-          rm -rf "$HOME/Library/Audio/Plug-Ins/Components/GHOST.component"
-          mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
-          ditto "$component" "$HOME/Library/Audio/Plug-Ins/Components/GHOST.component"
-          killall -9 AudioComponentRegistrar || true
-          for attempt in 1 2 3 4 5 6; do
-            sleep 2
-            if auval -a 2>&1 | grep -q "GhAb"; then
-              break
+          (
+            set -eu
+            component=$(find build -name "GHOST.component" -type d | head -n 1)
+            if [ -z "$component" ]; then
+              echo "ERROR: Could not find GHOST.component under build/"
+              find build -maxdepth 5
+              exit 1
             fi
+            echo "Found AU bundle at: $component"
+            lipo -verify_arch arm64 x86_64 "$component/Contents/MacOS/GHOST"
+            codesign --force --deep --sign - "$component"
+            codesign --verify --deep --strict "$component"
+            rm -rf "$HOME/Library/Audio/Plug-Ins/Components/GHOST.component"
+            mkdir -p "$HOME/Library/Audio/Plug-Ins/Components"
+            ditto "$component" "$HOME/Library/Audio/Plug-Ins/Components/GHOST.component"
             killall -9 AudioComponentRegistrar || true
-          done
-          if ! auval -v aufx GhAb DaPr 2>&1 | tee auval.log; then
-            grep -E "ERROR|FAIL|WARNING|Cannot|Didn't" auval.log | tail -n 25 | while IFS= read -r line; do echo "::error title=auval::$line"; done
-            tail -n 20 auval.log | while IFS= read -r line; do echo "::error title=auval tail::$line"; done
+            for attempt in 1 2 3 4 5 6; do
+              sleep 2
+              auval_list=$(auval -a 2>&1 || true)
+              if printf '%s\n' "$auval_list" | grep -q "GhAb"; then
+                echo "AU registered on attempt $attempt"
+                break
+              fi
+              killall -9 AudioComponentRegistrar || true
+            done
+            auval -v aufx GhAb DaPr
+            ditto -c -k --keepParent "$component" Ghost-Absence-macOS-Universal-AU.zip
+          ) > step7.log 2>&1 || {
+            cat step7.log
+            grep -E "ERROR|FAIL|WARNING|Cannot|Didn't|fatal|codesign|lipo" step7.log | tail -n 20 | while IFS= read -r line; do echo "::error title=AU Step::$line"; done
+            tail -n 15 step7.log | while IFS= read -r line; do echo "::error title=AU Tail::$line"; done
             exit 1
-          fi
-          ditto -c -k --keepParent "$component" Ghost-Absence-macOS-Universal-AU.zip
+          }
+          cat step7.log
           size_bytes=$(wc -c < Ghost-Absence-macOS-Universal-AU.zip | tr -d ' ')
           sha=$(shasum -a 256 Ghost-Absence-macOS-Universal-AU.zip | awk '{print $1}')
           echo "::notice title=macOS Universal AU Built::Ghost-Absence-macOS-Universal-AU.zip (${size_bytes} bytes, sha256=${sha}, auval PASSED)"

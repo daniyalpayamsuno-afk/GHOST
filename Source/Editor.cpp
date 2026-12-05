@@ -164,6 +164,32 @@ class Panel final : public Component, private Timer {
         b.setBounds(r);
     }
 
+    void showPresetMenu() {
+        const int numPresets = static_cast<int>(factory.size());
+        PopupMenu menu;
+        for (int i = 0; i < numPresets; ++i)
+            menu.addItem(i + 1, factory[static_cast<size_t>(i)].name, true, i == p.getCurrentProgram());
+        menu.addSeparator();
+        menu.addItem(7, "Recall saved settings", Panel::userFile().existsAsFile());
+        Component::SafePointer<Panel> safe(this);
+        menu.showMenuAsync(
+            PopupMenu::Options().withTargetComponent(&preset),
+            [safe, numPresets](int id) {
+                if (safe == nullptr)
+                    return;
+                if (id >= 1 && id <= numPresets) {
+                    safe->p.setCurrentProgram(id - 1);
+                    safe->repaint();
+                } else if (id == 7) {
+                    MemoryBlock b;
+                    if (Panel::userFile().loadFileAsData(b)) {
+                        safe->p.setStateInformation(b.getData(), static_cast<int>(b.getSize()));
+                        safe->repaint();
+                    }
+                }
+            });
+    }
+
 public:
     explicit Panel(Ghost& g) : p(g) {
         setSize(1536, 960);
@@ -208,29 +234,7 @@ public:
             p.setCurrentProgram((p.getCurrentProgram() + 1) % numPresets);
             repaint();
         };
-        preset.onClick = [this, numPresets] {
-            PopupMenu menu;
-            for (int i = 0; i < numPresets; ++i)
-                menu.addItem(i + 1, factory[static_cast<size_t>(i)].name, true, i == p.getCurrentProgram());
-            menu.addSeparator();
-            menu.addItem(7, "Recall saved settings", Panel::userFile().existsAsFile());
-            menu.showMenuAsync(
-                PopupMenu::Options().withTargetComponent(&preset),
-                [safe = Component::SafePointer<Panel>(this), numPresets](int id) {
-                    if (!safe)
-                        return;
-                    if (id >= 1 && id <= numPresets) {
-                        safe->p.setCurrentProgram(id - 1);
-                        safe->repaint();
-                    } else if (id == 7) {
-                        MemoryBlock b;
-                        if (Panel::userFile().loadFileAsData(b)) {
-                            safe->p.setStateInformation(b.getData(), static_cast<int>(b.getSize()));
-                            safe->repaint();
-                        }
-                    }
-                });
-        };
+        preset.onClick = [this] { showPresetMenu(); };
         save.onClick = [this] {
             MemoryBlock b;
             p.getStateInformation(b);
